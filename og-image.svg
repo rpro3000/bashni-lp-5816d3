@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'JetBrains Mono', monospace">
+  <defs>
+    <radialGradient id="g" cx="78%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#1d1407"/>
+      <stop offset="100%" stop-color="#0c0c0c"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.5"/>
+
+  <!-- tower -->
+  <g transform="translate(950 150)" stroke="#7a7a7a" stroke-width="3" fill="none">
+    <path d="M0 0L-26 330M0 0l26 330M-26 330h52M-20 90h40M-23 200h46"/>
+  </g>
+  <g transform="translate(950 150)" stroke="#3a3a3a" stroke-width="1.6">
+    <path d="M-9 60L9 90M9 60L-9 90M-13 130L13 160M13 130L-13 160M-17 220L17 250M17 220L-17 250"/>
+  </g>
+  <g transform="translate(950 150)" stroke="#f5a524" stroke-width="4" stroke-linecap="round">
+    <path d="M0 22L-44 8M0 22L44 8M0 50L-38 64M0 50L38 64"/>
+  </g>
+  <circle cx="950" cy="142" r="6" fill="#ef4444"/>
+
+  <!-- kicker -->
+  <g transform="translate(80 200)">
+    <circle cx="6" cy="-6" r="6" fill="#5ac27a"/>
+    <text x="26" y="0" fill="#7a7a7a" font-size="22" letter-spacing="6">УПРАВЛЯЮЩАЯ КОМПАНИЯ · ТЕЛЕКОМ-ИНФРАСТРУКТУРА</text>
+  </g>
+
+  <!-- headline -->
+  <text x="78" y="300" fill="#f2f2f2" font-family="'Space Grotesk', sans-serif" font-size="74" font-weight="600">УК «Башни»</text>
+  <text x="80" y="382" fill="#f2f2f2" font-family="'Space Grotesk', sans-serif" font-size="46" font-weight="500">Оперативное управление</text>
+  <text x="80" y="438" fill="#f5a524" font-family="'Space Grotesk', sans-serif" font-size="46" font-weight="700">башнями связи</text>
+
+  <!-- stats -->
+  <g transform="translate(80 520)" fill="#c9c9c9" font-size="24">
+    <text x="0" y="0"><tspan fill="#f5a524" font-weight="700">206</tspan> объектов</text>
+    <text x="240" y="0"><tspan fill="#f5a524" font-weight="700">24/7</tspan> АВР</text>
+    <text x="430" y="0"><tspan fill="#f5a524" font-weight="700">94,4 млн ₽</tspan> / год</text>
+  </g>
+</svg>

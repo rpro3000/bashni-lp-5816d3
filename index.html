@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>УК «Башни» — оперативное управление телеком-инфраструктурой</title>
+<meta name="description" content="Управляющая компания полного цикла для башен и опор связи: эксплуатация и АВР 24/7, управление операторами и арендой, строительство, финансовая отчётность акционерам и цифровая платформа мониторинга в реальном времени." />
+<meta name="theme-color" content="#0c0c0c" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+<!-- Open Graph / соцсети -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="УК «Башни» — оперативное управление телеком-инфраструктурой" />
+<meta property="og:description" content="Управляющая компания полного цикла для башен и опор связи. Эксплуатация 24/7, управление арендой, строительство, прозрачная отчётность и цифровая платформа." />
+<meta property="og:image" content="og-image.svg" />
+<meta property="og:locale" content="ru_RU" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#0c0c0c; --bg-2:#111111; --bg-3:#161616;
+  --panel:#151515; --panel-2:#1c1c1c;
+  --line:#262626; --line-2:#2f2f2f; --line-soft:#1f1f1f;
+  --ink:#f2f2f2; --ink-2:#c9c9c9; --ink-3:#7a7a7a; --ink-4:#555;
+  --accent:#f5a524; --accent-ink:#0c0c0c; --accent-dim:#7a5212;
+  --ok:#5ac27a; --warn:#f5a524; --crit:#ef4444; --info:#6ea8ff;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+img{max-width:100%;display:block}
+::selection{background:var(--accent);color:var(--accent-ink)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#333}
+::-webkit-scrollbar-track{background:transparent}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+.caps{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:500;color:var(--ink-3)}
+.accent{color:var(--accent)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:14px 22px;border:1px solid var(--line-2);border-radius:2px;transition:.18s ease;white-space:nowrap}
+.btn .arr{transition:transform .18s ease}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn-primary:hover{background:#ffb937;box-shadow:0 0 0 1px var(--accent),0 10px 34px -12px var(--accent)}
+.btn-ghost{color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--ink-3);color:var(--ink);background:var(--bg-3)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:.25s ease}
+header.scrolled{background:rgba(12,12,12,.86);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;letter-spacing:.06em}
+.brand svg{flex:none}
+.brand .b1{color:var(--ink)} .brand .b2{color:var(--accent)}
+.brand small{display:block;font-size:9px;letter-spacing:.28em;color:var(--ink-3);font-weight:500;margin-top:1px}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:var(--ink-3);text-transform:uppercase;transition:color .15s;position:relative}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{margin-left:8px}
+.burger{display:none;margin-left:auto;width:40px;height:40px;border:1px solid var(--line-2);border-radius:2px;align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.5px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ink)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+
+/* ---------- grid bg ---------- */
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 70% at 70% 0%,#000 30%,transparent 75%);opacity:.6;pointer-events:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:148px 0 72px;overflow:hidden}
+.hero-glow{position:absolute;top:-120px;right:-80px;width:620px;height:620px;background:radial-gradient(circle,rgba(245,165,36,.16),transparent 62%);pointer-events:none;filter:blur(6px)}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.18fr .82fr;gap:48px;align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px}
+.hero-kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(90,194,122,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,194,122,.5)}70%{box-shadow:0 0 0 9px rgba(90,194,122,0)}100%{box-shadow:0 0 0 0 rgba(90,194,122,0)}}
+h1.hero-title{font-size:clamp(38px,5.4vw,68px);line-height:1.04;font-weight:600;letter-spacing:-.02em;margin:0 0 22px}
+h1.hero-title b{color:var(--accent);font-weight:700}
+.hero-sub{font-size:clamp(16px,1.4vw,19px);color:var(--ink-2);max-width:560px;margin:0 0 34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.hero-meta b{color:var(--ink);font-weight:500}
+
+/* tower panel */
+.tower-card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg-3),var(--panel));border-radius:4px;padding:0;overflow:hidden;min-height:430px}
+.tower-card .tc-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.tc-live{display:inline-flex;align-items:center;gap:6px;color:var(--ok)}
+.tc-live i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block;animation:pulse 2s infinite}
+.tower-svg-wrap{position:relative;height:330px;display:flex;align-items:flex-end;justify-content:center}
+.tc-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.tc-foot div{padding:12px 14px;border-right:1px solid var(--line)}
+.tc-foot div:last-child{border-right:0}
+.tc-foot .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-4);text-transform:uppercase}
+.tc-foot .v{font-family:var(--mono);font-size:17px;color:var(--ink);margin-top:3px}
+.tc-foot .v.ac{color:var(--accent)}
+.scan{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(245,165,36,.07),transparent);animation:scan 5.5s linear infinite;pointer-events:none}
+@keyframes scan{0%{top:-120px}100%{top:330px}}
+
+/* ---------- stat strip ---------- */
+.strip{border-block:1px solid var(--line);background:var(--bg-2)}
+.strip-inner{display:grid;grid-template-columns:repeat(5,1fr)}
+.strip-inner .cell{padding:30px 24px;border-right:1px solid var(--line)}
+.strip-inner .cell:last-child{border-right:0}
+.strip .num{font-family:var(--mono);font-size:clamp(26px,2.6vw,34px);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.strip .num .u{color:var(--accent);font-size:.62em}
+.strip .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;margin-top:8px}
+
+/* ---------- generic section ---------- */
+section{position:relative}
+.sec{padding:96px 0}
+.sec-head{margin-bottom:54px;max-width:720px}
+.sec-tag{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px}
+.sec-tag::before{content:"";width:22px;height:1px;background:var(--accent)}
+.sec-head h2{font-size:clamp(28px,3.4vw,42px);font-weight:600;letter-spacing:-.018em;margin:0 0 16px;line-height:1.08}
+.sec-head p{font-size:17px;color:var(--ink-2);margin:0}
+
+/* ---------- problem ---------- */
+.problem{background:var(--bg-2);border-block:1px solid var(--line)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.problem h2{font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0 0 22px}
+.problem h2 b{color:var(--accent)}
+.problem p{color:var(--ink-2);font-size:16.5px;margin:0 0 16px}
+.pain-list{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.pain{display:flex;gap:16px;padding:20px 22px;background:var(--panel);align-items:flex-start}
+.pain .px{font-family:var(--mono);color:var(--crit);font-size:13px;margin-top:2px}
+.pain .pt{font-weight:600;font-size:15px}
+.pain .pd{color:var(--ink-3);font-size:14px;margin-top:3px}
+
+/* ---------- services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.svc{background:var(--panel);padding:32px 28px;transition:.2s ease;position:relative}
+.svc:hover{background:var(--panel-2)}
+.svc-no{font-family:var(--mono);font-size:11px;color:var(--ink-4);letter-spacing:.1em}
+.svc-ic{width:42px;height:42px;border:1px solid var(--line-2);border-radius:3px;display:flex;align-items:center;justify-content:center;margin:18px 0 20px;color:var(--accent)}
+.svc h3{font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+.svc p{color:var(--ink-3);font-size:14.5px;margin:0}
+.svc ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.svc ul li{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--line-2);padding:4px 8px;border-radius:2px;text-transform:uppercase}
+.svc::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .25s ease}
+.svc:hover::after{width:100%}
+
+/* ---------- platform / NOC mock ---------- */
+.platform{background:var(--bg-2);border-block:1px solid var(--line)}
+.plat-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:center}
+.feat{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0}
+.feat .fi{flex:none;width:34px;height:34px;border:1px solid var(--line-2);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.feat h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.feat p{margin:0;color:var(--ink-3);font-size:14px}
+
+.noc{border:1px solid var(--line);border-radius:5px;background:var(--bg);overflow:hidden;box-shadow:0 40px 90px -50px #000}
+.noc-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--bg-3);border-bottom:1px solid var(--line)}
+.noc-bar .tdot{width:9px;height:9px;border-radius:50%;background:#333}
+.noc-bar .tt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);margin-left:8px;text-transform:uppercase}
+.noc-bar .tt b{color:var(--accent);font-weight:500}
+.noc-bar .live{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ok);display:inline-flex;align-items:center;gap:6px}
+.noc-bar .live i{width:5px;height:5px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+.noc-body{display:grid;grid-template-columns:54px 1fr;min-height:330px}
+.noc-rail{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:12px 0;align-items:center}
+.noc-rail span{width:26px;height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--ink-4)}
+.noc-rail span.on{background:var(--accent);color:var(--accent-ink)}
+.noc-main{padding:16px}
+.noc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-radius:3px;padding:11px 12px;background:var(--panel)}
+.kpi .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--ink-4);text-transform:uppercase}
+.kpi .v{font-family:var(--mono);font-size:18px;color:var(--ink);margin-top:5px}
+.kpi .v.ac{color:var(--accent)} .kpi .v.ok{color:var(--ok)} .kpi .v.cr{color:var(--crit)}
+.noc-table{border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.noc-table .tr{display:grid;grid-template-columns:84px 1fr 70px 54px;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;align-items:center}
+.noc-table .tr:last-child{border-bottom:0}
+.noc-table .tr.h{background:var(--bg-3);color:var(--ink-4);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.noc-table .tr .id{color:var(--accent)}
+.noc-table .tr .nm{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.06em;justify-self:start}
+.pill.ok{background:rgba(90,194,122,.13);color:var(--ok)}
+.pill.warn{background:rgba(245,165,36,.13);color:var(--warn)}
+.pill.crit{background:rgba(239,68,68,.13);color:var(--crit)}
+.bar{height:5px;border-radius:3px;background:var(--line-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+
+/* ---------- process ---------- */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;counter-reset:step}
+.step{background:var(--panel);padding:30px 26px;position:relative}
+.step .sn{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.1em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.step .sn::before{counter-increment:step;content:"0" counter(step)}
+.step .sn::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.step h3{font-size:17px;font-weight:600;margin:0 0 9px}
+.step p{color:var(--ink-3);font-size:14px;margin:0}
+
+/* ---------- why / results ---------- */
+.why{background:var(--bg-2);border-block:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{border:1px solid var(--line);border-radius:4px;padding:30px 26px;background:var(--panel)}
+.why-card .wn{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.why-card h3{font-size:16px;margin:14px 0 8px;font-weight:600}
+.why-card p{color:var(--ink-3);font-size:14px;margin:0}
+
+/* ---------- CTA / contact ---------- */
+.cta{position:relative;overflow:hidden}
+.cta-glow{position:absolute;bottom:-160px;left:50%;transform:translateX(-50%);width:760px;height:420px;background:radial-gradient(ellipse,rgba(245,165,36,.14),transparent 65%);pointer-events:none}
+.cta-card{position:relative;border:1px solid var(--line-2);border-radius:6px;background:linear-gradient(180deg,var(--bg-3),var(--panel));padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cta-card h2{font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.02em;margin:0 0 16px;line-height:1.1}
+.cta-card h2 b{color:var(--accent)}
+.cta-card .lead{color:var(--ink-2);font-size:16px;margin:0 0 26px}
+.contact-line{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:14px}
+.contact-line .ci{color:var(--accent)}
+.contact-line a:hover{color:var(--accent)}
+form{display:flex;flex-direction:column;gap:13px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line-2);border-radius:3px;color:var(--ink);font-family:var(--sans);font-size:15px;padding:12px 14px;transition:.15s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.field textarea{resize:vertical;min-height:84px}
+.form-note{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-top:4px}
+.ok-msg{display:none;font-family:var(--mono);font-size:13px;color:var(--ok);padding:12px;border:1px solid rgba(90,194,122,.3);border-radius:3px;background:rgba(90,194,122,.06)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg-2);padding:54px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+.foot-col h5{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin:0 0 16px}
+.foot-col a,.foot-col p{display:block;color:var(--ink-3);font-size:14px;margin:0 0 10px;transition:color .15s}
+.foot-col a:hover{color:var(--ink)}
+.foot-about{color:var(--ink-3);font-size:14px;max-width:300px;margin:16px 0 0}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px;font-family:var(--mono);font-size:11px;color:var(--ink-4);letter-spacing:.04em;flex-wrap:wrap;gap:12px}
+
+/* ---------- reveal (content visible by default; only hidden when JS is active) ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .hero-inner{grid-template-columns:1fr}
+  .tower-card{display:none}
+  .strip-inner{grid-template-columns:repeat(3,1fr)}
+  .strip-inner .cell:nth-child(n+4){border-top:1px solid var(--line)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .plat-grid,.problem-grid,.cta-card{grid-template-columns:1fr;gap:36px}
+  .proc-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .nav-links{display:none}.nav-cta{display:none}.burger{display:flex}
+  .nav-links.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg-2);border-bottom:1px solid var(--line);padding:18px 22px;gap:18px}
+  .strip-inner{grid-template-columns:repeat(2,1fr)}
+  .strip-inner .cell{border-right:0}
+  .strip-inner .cell:nth-child(odd){border-right:1px solid var(--line)}
+  .strip-inner .cell:nth-child(n+3){border-top:1px solid var(--line)}
+  .svc-grid,.proc-grid,.foot-grid{grid-template-columns:1fr}
+  .sec{padding:68px 0}.cta-card{padding:32px 22px}
+  .hero{padding:120px 0 56px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="УК Башни">
+      <svg width="22" height="26" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+        <path d="M11 1L7 25M11 1l4 24M7 25h8M8.2 9h5.6M7.6 17h6.8" stroke="#f5a524" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="11" cy="4.2" r="1.7" fill="#f5a524"/>
+      </svg>
+      <span><span class="b1">УК</span> <span class="b2">БАШНИ</span><small>ОПЕРАТИВНОЕ УПРАВЛЕНИЕ</small></span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#services">Услуги</a>
+      <a href="#platform">Платформа</a>
+      <a href="#process">Как работаем</a>
+      <a href="#why">Результаты</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Передать объект <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-kicker">
+        <span class="dot"></span>
+        <span class="caps">Управляющая компания · телеком-инфраструктура</span>
+      </div>
+      <h1 class="hero-title">Башни связи под <b>оперативным</b> управлением полного цикла</h1>
+      <p class="hero-sub">Берём на себя эксплуатацию, операторов, стройку, деньги и отчётность по вашему портфелю опор и башен. Вы видите каждый объект в реальном времени — мы держим инфраструктуру в работе 24/7.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Обсудить ваш портфель <span class="arr">→</span></a>
+        <a href="#services" class="btn btn-ghost">Что входит в управление</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>206</b> объектов под управлением</span>
+        <span><b>24/7</b> аварийное реагирование</span>
+        <span><b>100%</b> прозрачность для акционеров</span>
+      </div>
+    </div>
+
+    <!-- live tower card -->
+    <div class="tower-card">
+      <div class="tc-head">
+        <span>ОПОРА&nbsp;·&nbsp;МОНИТОРИНГ</span>
+        <span class="tc-live"><i></i> LIVE</span>
+      </div>
+      <div class="tower-svg-wrap">
+        <div class="scan"></div>
+        <svg width="200" height="320" viewBox="0 0 200 320" fill="none" aria-hidden="true">
+          <!-- ground -->
+          <line x1="30" y1="300" x2="170" y2="300" stroke="#2f2f2f" stroke-width="1.2"/>
+          <!-- mast -->
+          <path d="M100 300 L92 70 M100 300 L108 70" stroke="#7a7a7a" stroke-width="2"/>
+          <line x1="92" y1="70" x2="108" y2="70" stroke="#7a7a7a" stroke-width="2"/>
+          <!-- lattice -->
+          <g stroke="#3a3a3a" stroke-width="1">
+            <path d="M93.4 110 L106.6 132 M106.6 110 L93.4 132 M93.8 150 L106.2 172 M106.2 150 L93.8 172 M94.2 190 L105.8 212 M105.8 190 L94.2 212 M94.6 230 L105.4 252 M105.4 230 L94.6 252 M95 268 L105 288 M105 268 L95 288"/>
+          </g>
+          <!-- cross arms / antennas -->
+          <g stroke="#f5a524" stroke-width="2" stroke-linecap="round">
+            <line x1="100" y1="92" x2="74" y2="84"/>
+            <line x1="100" y1="92" x2="126" y2="84"/>
+            <line x1="100" y1="106" x2="78" y2="112"/>
+            <line x1="100" y1="106" x2="122" y2="112"/>
+          </g>
+          <g fill="#f5a524">
+            <rect x="70" y="78" width="5" height="13" rx="1"/>
+            <rect x="125" y="78" width="5" height="13" rx="1"/>
+            <rect x="74" y="108" width="5" height="11" rx="1"/>
+            <rect x="121" y="108" width="5" height="11" rx="1"/>
+          </g>
+          <!-- beacon -->
+          <circle cx="100" cy="64" r="3.4" fill="#ef4444"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
+          <!-- base cabinet -->
+          <rect x="120" y="282" width="20" height="18" rx="1.5" fill="#161616" stroke="#2f2f2f"/>
+          <circle cx="130" cy="288" r="1.8" fill="#5ac27a"><animate attributeName="opacity" values="1;.3;1" dur="2.2s" repeatCount="indefinite"/></circle>
+          <!-- signal rings -->
+          <g stroke="#5ac27a" fill="none" opacity=".55">
+            <path d="M118 60 a18 18 0 0 1 14 0" stroke-width="1.4"><animate attributeName="opacity" values="0;.6;0" dur="2.4s" repeatCount="indefinite"/></path>
+            <path d="M112 54 a30 30 0 0 1 26 0" stroke-width="1.2"><animate attributeName="opacity" values="0;.5;0" dur="2.4s" begin=".4s" repeatCount="indefinite"/></path>
+          </g>
+        </svg>
+      </div>
+      <div class="tc-foot">
+        <div><div class="k">Высота</div><div class="v">32 м</div></div>
+        <div><div class="k">Операторы</div><div class="v ac">4</div></div>
+        <div><div class="k">Статус</div><div class="v" style="color:var(--ok)">ОК</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STAT STRIP ======================= -->
+<div class="strip">
+  <div class="wrap"><div class="strip-inner">
+    <div class="cell"><div class="num" data-count="206">206</div><div class="lbl">Объектов под управлением</div></div>
+    <div class="cell"><div class="num" data-count="256">256</div><div class="lbl">Действующих договоров</div></div>
+    <div class="cell"><div class="num"><span data-count="94">94</span>,4<span class="u"> млн ₽</span></div><div class="lbl">Выручка портфеля / год</div></div>
+    <div class="cell"><div class="num" data-count="6">6</div><div class="lbl">Операторов-арендаторов</div></div>
+    <div class="cell"><div class="num">24<span class="u">/7</span></div><div class="lbl">Реагирование на аварии</div></div>
+  </div></div>
+</div>
+
+<!-- ======================= PROBLEM ======================= -->
+<section class="problem sec">
+  <div class="wrap problem-grid">
+    <div class="reveal">
+      <div class="sec-tag"><span class="caps">Зачем управляющая компания</span></div>
+      <h2>Владеть башней — это&nbsp;актив. <b>Эксплуатировать её — ежедневная работа.</b></h2>
+      <p>Опора связи приносит доход, только когда она в эфире, договоры продлены, аренда земли оплачена, а операторы довольны качеством площадки. Стоит выпасть одному звену — и актив начинает терять деньги тихо и незаметно.</p>
+      <p>Мы закрываем весь операционный контур, чтобы собственник занимался стратегией и сделками, а не авариями в три часа ночи.</p>
+    </div>
+    <div class="pain-list reveal">
+      <div class="pain"><span class="px">01</span><div><div class="pt">Простой = упущенная выручка</div><div class="pd">Каждый час вне эфира — это претензии операторов и недополученная аренда.</div></div></div>
+      <div class="pain"><span class="px">02</span><div><div class="pt">Договоры и ПуД истекают незаметно</div><div class="pd">Пропущенный срок продления аренды земли ставит под угрозу весь объект.</div></div></div>
+      <div class="pain"><span class="px">03</span><div><div class="pt">Аварии без дежурной службы</div><div class="pd">Без подрядчиков «под рукой» устранение растягивается на дни вместо часов.</div></div></div>
+      <div class="pain"><span class="px">04</span><div><div class="pt">Непрозрачность для акционеров</div><div class="pd">«Сколько реально приносит портфель?» — ответ собирается неделями по таблицам.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SERVICES ======================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag"><span class="caps">Услуги</span></div>
+      <h2>Полный операционный контур башенного бизнеса</h2>
+      <p>Один договор управления вместо десятка подрядчиков, юристов и бухгалтеров. Берёте ровно те блоки, которые нужны, — или передаёте портфель целиком.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <div class="svc-no">/ 01</div>
+        <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></div>
+        <h3>Управление арендой и&nbsp;операторами</h3>
+        <p>Договоры с операторами и собственниками земли, размещение нового оборудования, индексация ставок, биллинг и контроль платежей.</p>
+        <ul><li>Co-location</li><li>Договоры</li><li>Биллинг</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-no">/ 02</div>
+        <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <h3>Эксплуатация и&nbsp;АВР 24/7</h3>
+        <p>Плановое обслуживание, дежурная аварийная служба, выезды подрядчиков, контроль энергоснабжения и устранение инцидентов по SLA.</p>
+        <ul><li>Регламент ТО</li><li>SLA</li><li>Подрядчики</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-no">/ 03</div>
+        <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20h20M5 20V9l5-4 5 4M14 20V11l5-3v12M8 20v-4h3v4"/></svg></div>
+        <h3>Строительство и&nbsp;ввод опор</h3>
+        <p>Подбор площадок, проектирование, согласования, монтаж новых опор и реконструкция существующих — от пятна застройки до акта ввода.</p>
+        <ul><li>Подбор площадок</li><li>СМР</li><li>Ввод в эксплуатацию</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-no">/ 04</div>
+        <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5m0 14h16M8 16V9m4 7V6m4 10v-4"/></svg></div>
+        <h3>Финансы и&nbsp;отчётность акционерам</h3>
+        <p>Учёт выручки и затрат по каждому объекту, бюджет, P&amp;L портфеля, согласование платежей и ежемесячный отчёт акционеру на одной странице.</p>
+        <ul><li>P&amp;L по объектам</li><li>Бюджет</li><li>Отчёт акционеру</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-no">/ 05</div>
+        <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="14" rx="1.5"/><path d="M3 9h18M8 21h8M12 17v4"/></svg></div>
+        <h3>Цифровая платформа мониторинга</h3>
+        <p>Каждый объект, договор и АВР — в едином дашборде с картой, статусами и историей. Данные подтягиваются автоматически, без ручных таблиц.</p>
+        <ul><li>Дашборд</li><li>Карта</li><li>Live-статусы</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-no">/ 06</div>
+        <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6.5 6.5 8.6 8.6m6.8 6.8 2.1 2.1m0-13-2.1 2.1M8.6 15.4l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg></div>
+        <h3>ИИ-аналитика портфеля</h3>
+        <p>Встроенный аналитик отвечает на вопросы по данным: кандидаты на продажу, риски на 90 дней, где теряются деньги, отчёт акционеру — за секунды.</p>
+        <ul><li>Кандидаты на продажу</li><li>Карта рисков</li><li>Авто-отчёты</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PLATFORM ======================= -->
+<section class="platform sec" id="platform">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag"><span class="caps">Платформа</span></div>
+      <h2>Весь портфель — на одном экране</h2>
+      <p>Управление без прозрачности — это вера на слово. Наша платформа показывает реальное состояние каждой башни прямо сейчас.</p>
+    </div>
+    <div class="plat-grid">
+      <div class="reveal">
+        <div class="feat"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/></svg></div><div><h4>Карта и реестр объектов</h4><p>206 опор с координатами, высотой, операторами и статусом — фильтр по региону, доходности, рискам.</p></div></div>
+        <div class="feat"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><div><h4>Live-статусы и АВР</h4><p>Активные аварии, открытые работы и SLA — в реальном времени, с приоритетом и историей по объекту.</p></div></div>
+        <div class="feat"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h16M8 15V9m4 6V7m4 8v-4"/></svg></div><div><h4>Финансы по каждому объекту</h4><p>Выручка, затраты и прибыль на уровне отдельной башни. Сводный P&amp;L и динамика портфеля.</p></div></div>
+        <div class="feat"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3m0 12v3M5 12H2m20 0h-3"/><circle cx="12" cy="12" r="4"/></svg></div><div><h4>ИИ-аналитик внутри</h4><p>Вопрос на русском → готовый разбор, список объектов и рекомендация с обоснованием суммы.</p></div></div>
+      </div>
+
+      <!-- NOC mock -->
+      <div class="noc reveal" aria-hidden="true">
+        <div class="noc-bar">
+          <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+          <span class="tt"><b>BTR</b>&nbsp;//&nbsp;TOWER&nbsp;OPS</span>
+          <span class="live"><i></i> 206 ONLINE</span>
+        </div>
+        <div class="noc-body">
+          <div class="noc-rail">
+            <span class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h16M8 15V9m4 6V7m4 8v-4"/></svg></span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 4v2m0 12v2M4 12h2m12 0h2"/></svg></span>
+          </div>
+          <div class="noc-main">
+            <div class="noc-row">
+              <div class="kpi"><div class="k">Объекты</div><div class="v">206</div></div>
+              <div class="kpi"><div class="k">В эфире</div><div class="v ok">201</div></div>
+              <div class="kpi"><div class="k">Аварии</div><div class="v cr">3</div></div>
+              <div class="kpi"><div class="k">Выручка/мес</div><div class="v ac">7.9M</div></div>
+            </div>
+            <div class="noc-table">
+              <div class="tr h"><span>Регион</span><span>Тип опоры</span><span>Статус</span><span>Загр.</span></div>
+              <div class="tr"><span class="id">Москва</span><span class="nm">Мачта 32 м</span><span class="pill ok">эфир</span><div class="bar"><i style="width:92%"></i></div></div>
+              <div class="tr"><span class="id">Моск. обл.</span><span class="nm">Опора 24 м</span><span class="pill ok">эфир</span><div class="bar"><i style="width:78%"></i></div></div>
+              <div class="tr"><span class="id">Калужская</span><span class="nm">Крышная</span><span class="pill warn">АВР</span><div class="bar"><i style="width:54%"></i></div></div>
+              <div class="tr"><span class="id">Тверская</span><span class="nm">Мачта 40 м</span><span class="pill ok">эфир</span><div class="bar"><i style="width:88%"></i></div></div>
+              <div class="tr"><span class="id">Тульская</span><span class="nm">Опора 18 м</span><span class="pill crit">офлайн</span><div class="bar"><i style="width:21%"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROCESS ======================= -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag"><span class="caps">Как работаем</span></div>
+      <h2>Передача портфеля в управление — за&nbsp;четыре шага</h2>
+      <p>Прозрачный onboarding без простоя бизнеса: от аудита до первого отчёта акционеру — обычно 2–4 недели.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="step reveal"><div class="sn"></div><h3>Аудит портфеля</h3><p>Инвентаризация объектов, договоров, ПуД и текущего состояния. Оцифровываем данные и находим узкие места.</p></div>
+      <div class="step reveal"><div class="sn"></div><h3>Передача в управление</h3><p>Договор управления, регламенты, подключение подрядчиков и дежурной службы, загрузка объектов в платформу.</p></div>
+      <div class="step reveal"><div class="sn"></div><h3>Оперирование</h3><p>Эксплуатация, АВР, биллинг операторов, контроль аренды и платежей. Аварии закрываются по SLA, доход растёт.</p></div>
+      <div class="step reveal"><div class="sn"></div><h3>Прозрачная отчётность</h3><p>Доступ к live-дашборду и ежемесячный отчёт акционеру: числа, динамика, риски и предложенные действия.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHY / RESULTS ======================= -->
+<section class="why sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag"><span class="caps">Результаты</span></div>
+      <h2>Что получает собственник</h2>
+      <p>Управление измеряется не отчётами о работе, а состоянием актива и спокойствием акционера.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="wn">99,4%</div><h3>Доступность инфраструктуры</h3><p>Дежурная служба и регламент ТО держат объекты в эфире — простои закрываются часами, а не днями.</p></div>
+      <div class="why-card reveal"><div class="wn">+18%</div><h3>Рост выручки портфеля</h3><p>Дозагрузка площадок новыми операторами, индексация ставок и контроль дебиторки на каждом объекте.</p></div>
+      <div class="why-card reveal"><div class="wn">1&nbsp;день</div><h3>Отчёт акционеру вместо недель</h3><p>Сводный P&amp;L и карта рисков формируются автоматически — состояние бизнеса видно в любой момент.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA / CONTACT ======================= -->
+<section class="cta sec" id="contact">
+  <div class="cta-glow"></div>
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <div>
+        <h2>Передайте башни тем, кто <b>живёт операциями</b></h2>
+        <p class="lead">Расскажите про ваш портфель — пришлём предварительную оценку и предложение по управлению. Без обязательств.</p>
+        <div>
+          <div class="contact-line"><span class="ci">✉</span><a href="mailto:info@uk-bashni.ru">info@uk-bashni.ru</a></div>
+          <div class="contact-line"><span class="ci">☎</span><a href="tel:+74950000000">+7 (495) 000-00-00</a></div>
+          <div class="contact-line"><span class="ci">⌖</span><span>Москва и Московская область · вся РФ</span></div>
+        </div>
+      </div>
+      <form id="leadForm" novalidate>
+        <div class="field"><label for="name">Имя / компания</label><input id="name" name="name" type="text" autocomplete="organization" required placeholder="ООО «Ромашка Телеком»" /></div>
+        <div class="field"><label for="contact">Телефон или e-mail</label><input id="contact" name="contact" type="text" required placeholder="+7 ··· / mail@company.ru" /></div>
+        <div class="field"><label for="msg">Объектов в портфеле / задача</label><textarea id="msg" name="msg" placeholder="Напр.: 40 опор в МО, нужна эксплуатация и АВР"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center">Отправить заявку <span class="arr">→</span></button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку данных для ответа на обращение.</p>
+        <div class="ok-msg" id="okMsg">✓ Заявка собрана. Откроется почтовый клиент — отправьте письмо, и мы свяжемся с вами.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a href="#top" class="brand" style="margin-bottom:0">
+          <svg width="20" height="24" viewBox="0 0 22 26" fill="none" aria-hidden="true"><path d="M11 1L7 25M11 1l4 24M7 25h8M8.2 9h5.6M7.6 17h6.8" stroke="#f5a524" stroke-width="1.4" stroke-linecap="round"/><circle cx="11" cy="4.2" r="1.7" fill="#f5a524"/></svg>
+          <span><span class="b1">УК</span> <span class="b2">БАШНИ</span><small>ОПЕРАТИВНОЕ УПРАВЛЕНИЕ</small></span>
+        </a>
+        <p class="foot-about">Управляющая компания полного цикла для башен и опор связи. Эксплуатация, операторы, стройка, финансы и цифровой мониторинг — в одном договоре управления.</p>
+      </div>
+      <div class="foot-col"><h5>Услуги</h5><a href="#services">Аренда и операторы</a><a href="#services">Эксплуатация и АВР</a><a href="#services">Строительство опор</a><a href="#services">Финансы и отчётность</a></div>
+      <div class="foot-col"><h5>Продукт</h5><a href="#platform">Платформа мониторинга</a><a href="#platform">ИИ-аналитика</a><a href="#process">Передача в управление</a><a href="#why">Результаты</a></div>
+      <div class="foot-col"><h5>Контакты</h5><a href="mailto:info@uk-bashni.ru">info@uk-bashni.ru</a><a href="tel:+74950000000">+7 (495) 000-00-00</a><p>Москва, РФ</p></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> УК «Башни». Все права защищены.</span>
+      <span>ИНФРАСТРУКТУРА · ЭКСПЛУАТАЦИЯ · ПРОЗРАЧНОСТЬ</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// enable JS-gated reveal animations (content stays visible if JS is off)
+document.documentElement.classList.add('js');
+
+// year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// sticky header
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 12);
+onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+// mobile menu
+const burger = document.getElementById('burger');
+const navlinks = document.getElementById('navlinks');
+burger.addEventListener('click', () => navlinks.classList.toggle('open'));
+navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// count-up
+const fmt = n => n.toLocaleString('ru-RU');
+const counters = document.querySelectorAll('[data-count]');
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.count; let cur = 0;
+    const step = Math.max(1, Math.round(target/45));
+    const t = setInterval(() => {
+      cur += step;
+      if(cur >= target){ cur = target; clearInterval(t); }
+      el.textContent = fmt(cur);
+    }, 22);
+    cio.unobserve(el);
+  });
+}, {threshold:.6});
+counters.forEach(el => cio.observe(el));
+
+// lead form -> mailto (no backend needed, fully publishable)
+const form = document.getElementById('leadForm');
+form.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const name = form.name.value.trim();
+  const contact = form.contact.value.trim();
+  const msg = form.msg.value.trim();
+  if(!name || !contact){ form.reportValidity?.(); return; }
+  const subject = encodeURIComponent('Заявка на управление — ' + name);
+  const body = encodeURIComponent('Компания: ' + name + '\nКонтакт: ' + contact + '\nЗадача: ' + (msg || '—') + '\n\n— отправлено с лендинга УК «Башни»');
+  document.getElementById('okMsg').style.display = 'block';
+  window.location.href = 'mailto:info@uk-bashni.ru?subject=' + subject + '&body=' + body;
+});
+</script>
+</body>
+</html>
